@@ -31,6 +31,7 @@ siguiente vez que alguien, o algún modelo, lo cometa. El ciclo es:
 |---|---|
 | Un valor olvidado en uno de N lugares | Una prueba que enumera los lugares y revisa cada uno |
 | Un archivo sobrescrito desde una rama vieja | Un registro de símbolos críticos que deben seguir existiendo después del cambio |
+| Dos ramas tomaron el mismo número de migración | Una prueba de que ningún par de archivos comparte número, **y** ramas obligadas a estar al día antes del merge, para que corra sobre las dos juntas (ve `green-means-ran`) |
 | Una versión que no se subió junto con un cambio | Un check en CI: cambió algo bajo `agent/` → `VERSION` mayor que la de main |
 | Una dependencia descargada sin fijar | Un lint que rechaza un clone o una imagen sin tag o digest |
 | Una consulta sin el filtro de tenant | Un lint sobre cada consulta, con una allowlist indexada por el hash del contenido de la consulta |

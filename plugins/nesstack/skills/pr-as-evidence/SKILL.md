@@ -16,9 +16,19 @@ what it claims, and nothing moves on until it has.
 - A good order: the specification (a doc), then the engine, then read-only
   views, then writes. Each piece is tried in use before the next starts.
 - One PR per phase. A PR that does two things gets reviewed as neither.
-- **Only the owner merges**, after writing "merge" for that PR, with CI green
-  and every review read (see `review-before-merge`). An assistant never
-  merges on its own judgment.
+- **Who merges is written down, never the assistant's judgment.** Pick one
+  and put it in the memory file:
+  - *The owner merges*, after writing "merge" for that PR, with CI green and
+    every review read (see `review-before-merge`). The safe start.
+  - *The assistant merges a ready PR*, once the owner has written what
+    "ready" means and what still needs them. For example: ready is CI green
+    on the current head, no conflict, a finished review by a reviewer that
+    did not write the code, and every finding fixed or answered; the owner
+    is still needed for a risk accepted, a dependency, permissions, data
+    kept, money, or anything a review says to hold. The assistant reads the
+    three review surfaces right before the merge, names the head it merges,
+    and writes in the merge commit which commit each review and CI passed
+    on. When in doubt whether a PR needs the owner, it does.
 
 ## Decide the rollout before writing code
 

@@ -1,6 +1,6 @@
 ---
 name: green-means-ran
-description: Make sure a green CI means the tests actually ran - every test suite wired into CI, skips that fail loudly, one named step per invariant, and a "why was the suite green?" analysis after every bug that reached production. Use when setting up or changing CI, when adding a test script, when a bug shipped despite passing tests, or when a CI run is suspiciously fast or quiet.
+description: Make sure a green CI means the tests actually ran - every test suite wired into CI, skips that fail loudly, one named step per invariant, and a "why was the suite green?" analysis after every bug that reached production. Use when setting up or changing CI, when adding a test script, when a bug shipped despite passing tests, when a CI run is suspiciously fast or quiet, or before merging a branch whose main moved since its last green.
 ---
 
 # Green means it ran
@@ -45,6 +45,31 @@ Run each suite as its own CI step, named after what it protects:
 
 With `a && b && c` the summary says only "failed". With named steps the red
 line tells you which rule broke, before you open a log.
+
+## A green from before main moved is not green
+
+CI tests a branch against the main it was cut from, or the main of its last
+push. When another PR merges first, that green says nothing about the two
+together. Real case: two PRs, opened in parallel by two assistant sessions,
+each took the next free migration number, the same one. Each was green alone.
+The first merged; the second merged on its old green, and main went red. The
+check that forbids a shared number existed and passed; it never ran on the
+two together.
+
+- **The guard is the platform's, not a habit.** Require branches to be up to
+  date before merging ("strict" required status checks, or a merge queue).
+  GitHub then refuses the merge until the branch has the latest main and its
+  checks passed on that.
+- Until that is on, the merger brings main into the branch and waits for CI
+  on that commit before merging. Write it as a rule, and say it is a habit
+  with no guard behind it.
+- A merge commit that brings main in is a new head: it needs its own CI, and
+  its own review where the rules ask for one.
+- Several sessions or people working at once make this certain, not rare.
+  Anything handed out in order (migration numbers, ids, versions) collides
+  first.
+- Once it happened, look at main's own CI before blaming the branch: if main
+  is red, every branch is red for the same reason.
 
 ## CI checks itself
 

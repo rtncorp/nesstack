@@ -1,6 +1,6 @@
 {
   "name": "nesstack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Twelve skills for coding with an AI assistant the way RTN does.",
   "author": { "name": "RTN Networks" },
   "license": "MIT",
