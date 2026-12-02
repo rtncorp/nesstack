@@ -27,6 +27,7 @@ again the next time someone, or some model, makes it. The cycle is:
 |---|---|
 | A value forgotten on one of N sites | A test that enumerates the sites and checks each |
 | A file overwritten from a stale branch | A registry of critical symbols that must still exist after the change |
+| Two branches took the same migration number | A test that no two files share a number, **and** branches required to be up to date before merging, so it runs on both together (see `green-means-ran`) |
 | A version not bumped with a change | A CI check: changed under `agent/` → `VERSION` greater than main's |
 | A dependency pulled unpinned | A lint that refuses a clone or image without a tag or digest |
 | A query missing the tenant filter | A lint over every query, with an allowlist keyed by the query's content hash |

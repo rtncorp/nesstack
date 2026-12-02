@@ -22,9 +22,20 @@ PR pequeño que **demuestra** lo que afirma, y nada avanza hasta que lo haga.
   vistas de solo lectura, luego las escrituras. Cada pieza se prueba en uso
   antes de empezar la siguiente.
 - Un PR por fase. Un PR que hace dos cosas termina revisado como ninguna.
-- **Solo el owner hace merge**, después de escribir "merge" para ese PR, con
-  CI en verde y cada revisión leída (ve `review-before-merge`). Un asistente
-  nunca hace merge por su propio criterio.
+- **Quién hace merge está escrito, nunca es criterio del asistente.** Escoge
+  una y ponla en el archivo de memoria:
+  - *El owner hace merge*, después de escribir "merge" para ese PR, con CI en
+    verde y cada revisión leída (ve `review-before-merge`). El inicio seguro.
+  - *El asistente hace merge de un PR listo*, una vez que el owner escribió
+    qué significa "listo" y qué todavía lo necesita a él. Por ejemplo: listo
+    es CI en verde en el head actual, sin conflicto, una revisión terminada de
+    un revisor que no escribió el código, y cada hallazgo corregido o
+    respondido; al owner se le sigue necesitando para aceptar un riesgo, una
+    dependencia, permisos, datos que se guardan, dinero, o cualquier cosa que
+    una revisión diga que se detenga. El asistente lee las tres superficies de
+    revisión justo antes del merge, nombra el head del que hace merge, y
+    escribe en el commit de merge sobre qué commit pasó cada revisión y CI.
+    Si hay duda de si un PR necesita al owner, lo necesita.
 
 ## Decide el rollout antes de escribir código
 
