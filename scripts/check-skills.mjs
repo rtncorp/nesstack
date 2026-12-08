@@ -57,7 +57,9 @@ export function checkSkills(root) {
   }
 
   const deliveryPath = join(skillsRoot, 'pr-as-evidence', 'SKILL.md');
-  if (existsSync(deliveryPath)) {
+  if (!existsSync(deliveryPath)) {
+    errors.push('pr-as-evidence: delivery-policy skill missing');
+  } else {
     const delivery = readFileSync(deliveryPath, 'utf8');
     for (const [needle, label] of [
       ['`ready-pr`', 'safe default ceiling'],

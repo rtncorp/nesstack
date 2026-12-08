@@ -67,6 +67,8 @@ const mutations = [
   ['trusted merge authority removed', (root) => replace(root,
     'plugins/nesstack/skills/pr-as-evidence/SKILL.md',
     'trusted base branch or server configuration', 'the checked-out head'), /trusted merge authority missing/],
+  ['delivery-policy skill deleted', (root) => rmSync(join(root,
+    'plugins/nesstack/skills/pr-as-evidence'), { recursive: true, force: true }), /delivery-policy skill missing/],
   ['Spanish paraphrase family removed', (root) => replace(root,
     'docs/es/skills/nesstack-mode.md', '"investiga" ', ''), /Spanish paraphrase family "investiga" missing/],
 ];
