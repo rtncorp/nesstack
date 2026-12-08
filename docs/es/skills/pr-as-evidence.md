@@ -5,10 +5,11 @@
 Trabaja en fases pequeñas, un PR por fase, donde el PR mismo es la prueba: los
 criterios de aceptación se muestran con la salida de las pruebas, logs o
 capturas de pantalla, lo que no está demostrado se dice claramente, el rollout
-y el rollback se deciden antes de programar, y los commits enuncian el bug como
-un hecho. Úsala al planear una función, al abrir o describir un pull request,
-al escribir un mensaje de commit o al decidir cómo llega a los usuarios un
-cambio riesgoso.
+y el rollback se deciden antes de programar, los commits enuncian el bug como un
+hecho y los PRs ordinarios llegan a merge autónomo cuando la política del
+proyecto lo permite. Úsala al planear una función, abrir, revisar o mergear un
+pull request, escribir un commit, configurar autonomía de entrega o decidir cómo
+llega a los usuarios un cambio riesgoso.
 
 Los asistentes de IA escriben código rápido. Lo que frena un proyecto no es
 eso, sino no saber si ese código funciona. Por eso la unidad de trabajo es un
@@ -22,9 +23,63 @@ PR pequeño que **demuestra** lo que afirma, y nada avanza hasta que lo haga.
   vistas de solo lectura, luego las escrituras. Cada pieza se prueba en uso
   antes de empezar la siguiente.
 - Un PR por fase. Un PR que hace dos cosas termina revisado como ninguna.
-- **Solo el owner hace merge**, después de escribir "merge" para ese PR, con
-  CI en verde y cada revisión leída (ve `review-before-merge`). Un asistente
-  nunca hace merge por su propio criterio.
+
+## El owner define el techo, no un permiso de merge por PR
+
+La memoria del proyecto declara el punto final autorizado:
+
+| Techo | El asistente puede llevar trabajo ordinario hasta |
+|---|---|
+| `ready-pr` | Un PR completo, revisado y en verde; nunca merge |
+| `merge` | PR, revisión final, merge y checks posteriores en la rama base |
+| `deploy` | La política de deploy autorizada por separado; producción y operaciones destructivas siguen requiriendo aprobación explícita del owner |
+
+Sin techo declarado, usa `ready-pr`. Una instrucción del usuario puede bajar el
+techo para una tarea, nunca subirlo. El owner cambia el techo o la lista
+protegida mediante el proceso normal de decisión revisada.
+
+Bajo `merge`, un PR ordinario listo se mergea sin esperar un "merge" para ese PR.
+Aprobar manualmente cada PR ordinario era un cuello de botella; el control está
+en la política verificada y la evidencia, no en repetir un mensaje de chat.
+
+### Los cambios protegidos siempre se detienen para el owner
+
+El asistente puede preparar un cambio protegido, pero no lo mergea ni ejecuta la
+operación protegida resultante sin aprobación vigente del owner cuando:
+
+- acepta un riesgo, deja un hallazgo abierto o cambia una decisión, invariante o
+  política de aprobación;
+- modifica CI, secret scanning, revisiones, branch protection, dependencias,
+  workflows o imágenes base;
+- amplía herramientas, permisos, destinatarios, gasto u otros límites;
+- toca IAM, red, llaves, retención, cobros, deploys de producción u operaciones
+  irreversibles;
+- queda fuera de la política escrita o tiene una consecuencia ambigua.
+
+El asistente termina la evidencia y pide la decisión exacta. Una aprobación
+anterior no se transfiere a un head nuevo ni a un diff más amplio.
+
+## Un PR está listo solo en su head exacto
+
+Todo esto se cumple inmediatamente antes de un merge autónomo:
+
+1. La evidencia cubre el comportamiento real y el PR dice lo no demostrado. Un
+   check obligatorio de superficie real sin correr no está listo.
+2. Cada check requerido corrió y está verde sobre el head actual. Skip,
+   dependencia faltante, corrida vieja o flake sin resolver no es verde.
+3. No hay conflicto de merge ni cambio protegido.
+4. Los revisores requeridos de código y seguridad **terminaron** sobre ese head.
+   Silencio no es una revisión.
+5. `review-before-merge` releyó todas las superficies y cada hallazgo está
+   corregido, refutado con evidencia o ya resuelto. Nada espera al owner.
+6. El merge nombra el head esperado. No actives auto-merge desatendido de la
+   plataforma salvo que branch protection haga cumplir estas mismas puertas
+   sobre el head final.
+
+Después de cualquier push, repite evidencia, revisiones y puerta final afectadas.
+En un stack, mergea de abajo hacia arriba solo el tramo contiguo verificado.
+Después del merge, observa los checks requeridos de la rama base y reporta o
+atiende una falla; el merge por sí solo no demuestra el resultado.
 
 ## Decide el rollout antes de escribir código
 

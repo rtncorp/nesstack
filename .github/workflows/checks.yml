@@ -53,13 +53,8 @@ jobs:
             if (p.name !== m.plugins[0].name || p.version !== m.plugins[0].version) throw new Error("plugin.json and marketplace entry disagree");
           '
 
-      - name: Every skill has a name, a description and a Spanish version
-        run: |
-          set -e
-          for d in plugins/nesstack/skills/*/; do
-            s=$(basename "$d")
-            f="$d/SKILL.md"
-            grep -q "^name: $s$" "$f" || { echo "$f: name must be $s"; exit 1; }
-            grep -q "^description: ." "$f" || { echo "$f: missing description"; exit 1; }
-            test -f "docs/es/skills/$s.md" || { echo "docs/es/skills/$s.md missing"; exit 1; }
-          done
+      - name: Broken skill fixtures fail metadata, automatic-routing and delivery-policy checks
+        run: node scripts/check-skills.test.mjs
+
+      - name: Every skill is bilingual and the automatic router has valid playbooks and delivery gates
+        run: node scripts/check-skills.mjs

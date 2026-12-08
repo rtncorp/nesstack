@@ -44,6 +44,30 @@ de herramienta es un cambio de código y lleva su propia prueba.
 - **Mantén separados dev y holdout.** Cuando ajustaste algo sobre un caso, di
   que la mejora en ese caso está en parte ajustada a él.
 
+## Evalúa cambios de instrucciones y enrutado con cegamiento
+
+Una skill, regla de memoria o cambio de router también cambia comportamiento de
+IA. Cuando la afirmación es que mejora resultados y no solo agrega texto:
+
+- Dale a baseline y candidato la misma tarea orgánica. El candidato nunca ve el
+  rubric, nombres del experimento ni pistas sobre el comportamiento medido.
+- Da al juez salidas sanitizadas y un rubric común, ciego a modelo y variante.
+  Usa otra familia de modelo para el juez cuando esté disponible.
+- Audita qué leyó e hizo realmente el agente, no su afirmación de haber seguido
+  una skill. Limita transcripts a la corrida activa y alcance autorizado; nunca
+  busques conversaciones privadas sin relación.
+- Lee cada salida e investiga desacuerdos con el juez. Registra corrección,
+  evidencia, tamaño del diff, intervenciones humanas, latencia y costo según
+  corresponda.
+- Repite ambos lados dos o tres veces y conserva holdout. Cobertura estática de
+  fixtures demuestra estructura documental, nunca precisión de enrutado semántico.
+- No borres una regla operativa, de seguridad o aprobación solo porque una
+  ablación dio peor resultado con ella. Primero reemplázala por una protección
+  estructural demostrada; la política de seguridad irreducible sobrevive.
+
+Si no corrió una comparación con modelos vivos, dilo exactamente. Un check
+documental no certifica que el router generalice a sinónimos o ambigüedad.
+
 ## Depura también el harness
 
 Lee las transcripciones línea por línea. Una revisión real encontró que tres de

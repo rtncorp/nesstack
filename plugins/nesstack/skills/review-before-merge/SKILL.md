@@ -1,6 +1,6 @@
 ---
 name: review-before-merge
-description: Before merging any PR, read every place a review can land (PR comments, reviews and inline review threads), answer each finding on its merits, use more than one reviewer, and stop if anything is unanswered. Also how to ask an AI assistant to fix review findings safely. Use before merging, when a review bot or a person posts findings, when two reviewers disagree, or when writing a fix request on a PR.
+description: Review a diff or PR independently and adversarially, reproduce findings when possible without discarding static security evidence, then read every review surface on the exact head before merging. Use for review requests, code or security findings, disagreements between reviewers, autonomous merge gates, or safe fix requests.
 ---
 
 # Review before merge
@@ -21,17 +21,42 @@ Reviews land in three different places, and each tool shows only some:
 2. **Reviews** (the review summaries and states).
 3. **Review threads** (inline comments on lines).
 
-Read all three **immediately before merging**, even with CI green and the
-owner's "merge" in chat. Automated reviewers often arrive minutes after the
-PR opens or after a push. If anything is unanswered, or disagrees with what
-was said in chat, **stop and ask**.
+Read all three **immediately before merging**, even with CI green and autonomous
+merge authorized by policy. Automated reviewers often arrive minutes after the
+PR opens or after a push. Confirm that required reviewers finished on the exact
+current head; silence is not a completed review. If anything is unanswered, or
+disagrees with what was said in chat, **stop and ask**.
 
-## Use more than one reviewer
+Any push invalidates the previous final read. Repeat it on the new head.
 
-- The tool that writes the code is not the tool that reviews it.
+## Use independent, adversarial reviewers
+
+- The tool or agent that writes the code is not the only reviewer. Use a fresh
+  reviewer, preferably from another model family when available; never hardcode
+  a vendor or make multi-model access a prerequisite.
 - Run at least one code reviewer and one security reviewer. A good security
-  review gives findings ranked by severity, with file and line, why it
-  matters, and a suggested fix.
+  review gives findings ranked by severity, with file and line, why it matters,
+  and a suggested fix.
+- Ask reviewers to try to break the stated intent with representative inputs,
+  permissions, retries, and boundaries, not to praise the diff.
+- Reproduce a finding against the real code when feasible. The primary agent
+  reruns the proof and groups reports that share a root cause instead of
+  counting them independently.
+
+Classify each result honestly:
+
+| Classification | Meaning | Merge effect |
+|---|---|---|
+| Confirmed by run | A command, test, or probe demonstrates the failure | Fix before merge |
+| Confirmed by inspection | Code, configuration, or a permission boundary proves it without a useful runtime repro | Fix before merge |
+| Not reproduced | A credible risk whose proof is incomplete | Keep open and assess severity; never silently drop it |
+| Refuted | Evidence shows the finding does not break the intent | Record the evidence; no change required |
+| Out of scope | Unrelated to this diff or intent | Record separately without pretending it was fixed |
+
+Do not require a runtime exploit to recognize exposed credentials, broken access
+control, or another protection disproved by static evidence. Conversely, an
+unverified suspicion is not reported as a confirmed defect. "No findings" means
+the review ran and found none, not that a reviewer was unavailable.
 
 ## Answer every finding on its merits
 
@@ -77,5 +102,6 @@ Rules:
 ## Review budget
 
 Declare how many review rounds a PR gets. A finding after the budget closes
-still gets fixed; further rounds go to a follow-up PR, so one PR does not
-grow forever.
+still gets fixed. Only confirmed non-blocking polish may move to a follow-up PR;
+a correctness, security, evidence, or protected-policy finding blocks the current
+merge regardless of the budget. Record every deferred item and its owner.

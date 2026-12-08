@@ -11,7 +11,8 @@
 // Usage: node scripts/check-no-leaks.mjs [dir]   (default: the repository root)
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, extname } from 'node:path';
+import { dirname, join, relative, extname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
 const TEXT_EXT = new Set(['.md', '.mjs', '.js', '.json', '.yml', '.yaml', '.txt', '.toml', '.sh', '']);
@@ -89,8 +90,13 @@ export function scan(root) {
   return { findings, privateTermsLoaded: terms.length };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = process.argv[2] || new URL('..', import.meta.url).pathname;
+const isMain = process.argv[1]
+  && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (isMain) {
+  const root = process.argv[2]
+    ? resolve(process.argv[2])
+    : resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const { findings, privateTermsLoaded } = scan(root);
   if (process.env.CI && process.env.NESSTACK_REQUIRE_TERMS && privateTermsLoaded === 0) {
     // "Could not check" must not read as "nothing found".

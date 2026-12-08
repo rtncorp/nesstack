@@ -36,6 +36,30 @@ change is a code change and gets a test of its own.
 - **Keep dev and holdout apart.** When you tuned on a case, say the gain on
   it is partly fitted.
 
+## Evaluate instruction and routing changes blind
+
+A skill, memory rule, or router change is also an AI behavior change. When the
+claim is that it improves outcomes rather than merely adds text:
+
+- Give baseline and candidate the same organic task. The candidate never sees the
+  rubric, experiment names, or clues about which behavior is being measured.
+- Give the judge sanitized outputs and one shared rubric, blind to model and
+  variant. Use a different model family for the judge when available.
+- Audit what the agent actually read and did, not its claim that it followed a
+  skill. Restrict transcript access to the active run and its authorized scope;
+  never search unrelated private conversations.
+- Read every output yourself and investigate disagreement with the judge. Record
+  correctness, evidence quality, diff size, human interventions, latency, and
+  cost as relevant.
+- Repeat both sides two or three times and preserve a holdout. Static fixture
+  coverage proves documentation structure, never semantic routing accuracy.
+- Do not delete an operational, security, or approval rule solely because an
+  ablation scored worse with it. Replace it with a proven structural guard first;
+  irreducible safety policy survives.
+
+If no live model comparison ran, report exactly that. A documentation check does
+not certify that a router generalized to synonyms or ambiguous requests.
+
 ## Debug the harness too
 
 Read the transcripts line by line. One real review found three of sixteen

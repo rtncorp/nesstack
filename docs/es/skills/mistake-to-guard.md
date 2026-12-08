@@ -18,12 +18,35 @@ siguiente vez que alguien, o algún modelo, lo cometa. El ciclo es:
 2. **Encuentra la clase.** Busca con grep cada pariente del bug, no solo la
    línea que nombró el revisor. "Tenía razón sobre el caso y estaba mal sobre
    la clase" es la forma más común en que falla un fix.
-3. **Escribe la regla** en el archivo de memoria con su razón (ve
-   `project-memory`).
-4. **Construye la protección** (el guard): una prueba, un lint o un step de CI
-   que falla con el código viejo.
+3. **Prevénlo en el nivel estructural más alto que funcione** con la jerarquía
+   siguiente.
+4. **Construye la protección** que falle con el código viejo.
 5. **Demuestra la protección**: vuelve a meter el bug y mira cómo falla (ve
    `prove-it-fails`).
+6. **Registra solo la regla de juicio que sobrevive** en memoria, con razón y
+   enforcement (ve `project-memory`). No conserves prosa que repite lo que
+   código, tipos o checks funcionando ya garantizan.
+
+## Previene antes de documentar
+
+Usa el primer nivel que elimine toda la clase:
+
+1. **Arquitectura.** Dale al estado un dueño y a cada tarea un solo camino
+   soportado. Oculta internals, deriva listas duplicadas de una fuente y borra el
+   camino viejo que un agente copiaría.
+2. **Tipos e interfaces.** Haz que estados inválidos no puedan representarse y
+   que integraciones incorrectas no compilen.
+3. **Lint o CI.** Rechaza el patrón con un error que nombre archivo, tipo o
+   función alternativa. Para deuda vieja, usa `legacy-ratchet`.
+4. **Prueba de comportamiento.** Verifica lo que observa el caller, no un detalle
+   interno que pueda cambiar mientras el bug permanece.
+5. **Documentación.** Resérvala para juicio que el código no puede hacer cumplir.
+   Texto solo no es una protección.
+
+Mantén una tabla **regla → enforcement** en memoria o su runbook enlazado. Una
+corrección repetida cuya regla no tiene enforcement sube esta jerarquía en el
+mismo cambio. Borra una regla cuando el error se vuelve imposible y registra por
+qué en lugar de desecharla en silencio.
 
 ## Cómo elegir la protección
 
