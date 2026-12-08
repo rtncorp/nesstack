@@ -42,6 +42,17 @@ mutación y revisa que cada una siga haciendo fallar algo. Una mutación que no
 hace fallar nada está muerta o es redundante: di cuál de las dos, no la dejes
 en la cuenta.
 
+## Prueba comportamiento, no implementación
+
+Verifica lo que el caller o usuario puede observar: salida, estado, efectos
+laterales, errores y permisos. La prueba debe fallar cuando ese comportamiento se
+rompe y seguir pasando cuando solo cambian internals. Un snapshot de llamadas
+privadas o afirmar que un helper corrió puede certificar un refactor mientras se
+escapa el defecto visible al usuario.
+
+Esto no sustituye la prueba por mutación. Una prueba de comportamiento que nunca
+falla sin la protección sigue sin demostrar nada.
+
 ## Prueba contra lo real
 
 Los dobles se van alejando de lo que imitan, y un doble desfasado pone en verde

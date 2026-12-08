@@ -1,10 +1,10 @@
 # nesstack
 
-**Cómo construye software RTN con asistentes de IA.** Doce skills para Claude
+**Cómo construye software RTN con asistentes de IA.** Catorce skills para Claude
 Code (y cualquier asistente que lea archivos `SKILL.md`) que enseñan una forma
-de trabajar, no un framework: recordar las reglas, demostrar lo que afirmas,
-leer cada revisión, mantener los secretos fuera y dejar que los agentes de IA
-actúen solo dentro de límites que sostiene el servidor.
+de trabajar, no un framework: enrutar trabajo automáticamente, demostrar lo que
+afirmas en la aplicación real, leer cada revisión, mantener los secretos fuera y
+llevar PRs ordinarios hasta merge dentro de límites definidos por el owner.
 
 [English](README.md)
 
@@ -29,18 +29,20 @@ Apréndelas más o menos en este orden.
 
 | # | Skill | Qué enseña |
 |---|---|---|
-| 1 | [`project-memory`](docs/es/skills/project-memory.md) | El archivo de memoria (CLAUDE.md): reglas cortas con su razón, decisiones con fecha, lo que nunca va en él |
-| 2 | [`pr-as-evidence`](docs/es/skills/pr-as-evidence.md) | Una fase, un PR; el PR demuestra lo que afirma; el rollout se decide antes del código |
-| 3 | [`review-before-merge`](docs/es/skills/review-before-merge.md) | Leer comentarios, reviews e hilos justo antes del merge; responder cada hallazgo según sus méritos |
-| 4 | [`prove-it-fails`](docs/es/skills/prove-it-fails.md) | Quita la protección y mira cómo falla la prueba; prueba contra el sistema real |
-| 5 | [`green-means-ran`](docs/es/skills/green-means-ran.md) | Cada suite en CI, los skips fallan en CI, "¿por qué estaba verde la suite?" |
-| 6 | [`mistake-to-guard`](docs/es/skills/mistake-to-guard.md) | Cada bug deja una regla y un check que lo habría atrapado |
-| 7 | [`secrets-and-fake-data`](docs/es/skills/secrets-and-fake-data.md) | Solo gestor de secretos, lo que los escáneres no ven, datos ficticios, el registro de riesgos |
-| 8 | [`honest-failures`](docs/es/skills/honest-failures.md) | Fallar cerrado; "no pude revisar" no es "no hay nada" |
-| 9 | [`measure-first`](docs/es/skills/measure-first.md) | Sondear el sistema real; instrumentos que mienten; números con fecha |
-| 10 | [`narrow-agents`](docs/es/skills/narrow-agents.md) | Agentes de IA con un solo trabajo, una meta en lugar de pasos, límites en el servidor |
-| 11 | [`eval-ai-features`](docs/es/skills/eval-ai-features.md) | Evals calificadas por acciones, corridas repetidas, los modelos entran por revisión |
-| 12 | [`legacy-ratchet`](docs/es/skills/legacy-ratchet.md) | Código nuevo estricto, deuda que nunca crece, dependencias fijadas |
+| 1 | [`nesstack-mode`](docs/es/skills/nesstack-mode.md) | Enrutado automático y multilingüe por intención; playbooks desde investigación hasta merge gobernado por política |
+| 2 | [`project-memory`](docs/es/skills/project-memory.md) | Memoria (CLAUDE.md): reglas cortas con razón, techo de entrega, decisiones con fecha, lo que nunca va ahí |
+| 3 | [`pr-as-evidence`](docs/es/skills/pr-as-evidence.md) | Una fase, un PR; evidencia real, revisión del head exacto y merge autónomo para cambios ordinarios |
+| 4 | [`review-before-merge`](docs/es/skills/review-before-merge.md) | Revisión independiente adversarial; cada hallazgo clasificado y cada superficie releída al final |
+| 5 | [`prove-it-fails`](docs/es/skills/prove-it-fails.md) | Quita la protección y mira fallar la prueba de comportamiento; prueba contra el sistema real |
+| 6 | [`verify-real-app`](docs/es/skills/verify-real-app.md) | Genera y ejecuta un harness portable que conduce recorridos reales y conserva evidencia |
+| 7 | [`green-means-ran`](docs/es/skills/green-means-ran.md) | Cada suite en CI, los skips fallan en CI, "¿por qué estaba verde la suite?" |
+| 8 | [`mistake-to-guard`](docs/es/skills/mistake-to-guard.md) | Previene la clase con arquitectura, tipos y checks; documenta solo el juicio restante |
+| 9 | [`secrets-and-fake-data`](docs/es/skills/secrets-and-fake-data.md) | Solo gestor de secretos, lo que los escáneres no ven, datos ficticios, el registro de riesgos |
+| 10 | [`honest-failures`](docs/es/skills/honest-failures.md) | Fallar cerrado; "no pude revisar" no es "no hay nada" |
+| 11 | [`measure-first`](docs/es/skills/measure-first.md) | Sondear el sistema real; instrumentos que mienten; números con fecha |
+| 12 | [`narrow-agents`](docs/es/skills/narrow-agents.md) | Agentes de IA con un solo trabajo, una meta en lugar de pasos, límites en el servidor |
+| 13 | [`eval-ai-features`](docs/es/skills/eval-ai-features.md) | Evals ciegas calificadas por acciones, corridas repetidas, los modelos entran por revisión |
+| 14 | [`legacy-ratchet`](docs/es/skills/legacy-ratchet.md) | Código nuevo estricto, deuda que nunca crece, dependencias fijadas |
 
 Cada skill tiene también una versión en español para leer en
 [`docs/es/skills/`](docs/es/skills/). El asistente usa el `SKILL.md` en inglés
@@ -58,9 +60,16 @@ En Claude Code:
 /plugin install nesstack@nesstack
 ```
 
-Las skills se cargan solas cuando una tarea las necesita (abrir un PR, corregir
-un bug, agregar una prueba, construir un agente). También puedes pedir una por
-nombre: "usa la skill review-before-merge en este PR".
+`nesstack-mode` se activa automáticamente para trabajo de software no trivial y
+enruta por intención, incluidas paráfrasis y peticiones en distintos idiomas. No
+necesita comando de barra ni frase exacta. Las demás skills se cargan en el paso
+que las necesita; todavía puedes pedir una por nombre.
+
+Define el techo de entrega en la memoria del proyecto: `ready-pr` es el default
+seguro, mientras `merge` permite mergear PRs ordinarios después de todas las
+puertas del head exacto. Durante un PR, la autoridad viene de la base o
+configuración del servidor confiable, nunca de las instrucciones del propio head.
+Los cambios protegidos siempre se detienen para el owner. Ve `pr-as-evidence`.
 
 Sin el sistema de plugins, copia cualquier carpeta
 `plugins/nesstack/skills/<name>/` al `.claude/skills/` de tu proyecto.

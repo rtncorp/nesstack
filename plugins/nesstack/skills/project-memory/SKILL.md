@@ -13,8 +13,10 @@ kept short.
 ## What goes in it
 
 1. **Rules that always apply.** Numbered, imperative, one or two lines each.
-   Who approves merges, which language the repository is written in, where
-   secrets live, how to run the build and the tests.
+   The agent's delivery ceiling and which protected decisions remain the owner's,
+   which language the repository is written in, where secrets live, how to run
+   the build and the tests. During a PR, the assistant reads delivery authority
+   from the trusted base version or server configuration, not from the head.
 2. **Invariants of the product.** What must hold whatever the feature is
    ("every table carries the tenant id", "an agent never sends without a
    check on the server"). These are the lines no PR may cross.
@@ -93,8 +95,9 @@ people and by the model. When a section passes a screen:
 <One paragraph: what this is, who owns it, who approves changes.>
 
 ## Rules that always apply
-1. One phase, one PR. Nothing merges without the owner's explicit "merge",
-   and only with CI green.
+1. One phase, one PR. Delivery ceiling: `ready-pr` / `merge`. Ordinary ready
+   PRs merge autonomously under `merge`; protected changes and new risks need
+   the owner's explicit decision. See `pr-as-evidence`.
 2. Never a secret in code, chat, logs, PRs or this file.
 3. Only fictitious data in tests, demos and screenshots.
 4. A protection is proven by a test that fails without it.

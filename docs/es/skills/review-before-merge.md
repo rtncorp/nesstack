@@ -2,13 +2,11 @@
 
 > Skill: `review-before-merge` · [English](../../../plugins/nesstack/skills/review-before-merge/SKILL.md)
 
-Antes de hacer merge de cualquier PR, lee todos los lugares donde puede caer
-una revisión (comentarios del PR, reviews e hilos de revisión en línea),
-responde cada hallazgo según sus méritos, usa más de un revisor y detente si
-algo queda sin respuesta. También cómo pedirle a un asistente de IA que
-corrija hallazgos de revisión de forma segura. Úsala antes de un merge, cuando
-un bot de revisión o una persona publica hallazgos, cuando dos revisores no
-están de acuerdo o al escribir una solicitud de corrección en un PR.
+Revisa un diff o PR de forma independiente y adversarial, reproduce hallazgos
+cuando sea posible sin descartar evidencia estática de seguridad y lee todas las
+superficies sobre el head exacto antes del merge. Úsala para solicitudes de
+revisión, hallazgos de código o seguridad, desacuerdos entre revisores, puertas
+de merge autónomo o solicitudes seguras de corrección.
 
 El error más repetido en todos nuestros proyectos: **hacer merge con CI en
 verde mientras seguían abiertos hallazgos de revisión.** Un PR se mergeó un
@@ -28,18 +26,42 @@ algunos:
 2. **Reviews** (los resúmenes y estados de las revisiones).
 3. **Hilos de revisión** (comentarios en línea sobre el código).
 
-Lee los tres **inmediatamente antes del merge**, aunque CI esté en verde y el
-owner haya escrito "merge" en el chat. Los revisores automáticos muchas veces
-llegan minutos después de que se abre el PR o después de un push. Si algo
-queda sin respuesta, o contradice lo que se dijo en el chat, **detente y
-pregunta**.
+Lee los tres **inmediatamente antes del merge**, aunque CI esté en verde y la
+política autorice merge autónomo. Los revisores automáticos muchas veces llegan
+minutos después de abrir el PR o después de un push. Confirma que los revisores
+requeridos terminaron sobre el head actual; silencio no es revisión terminada.
+Si algo queda sin respuesta o contradice lo dicho en chat, **detente y pregunta**.
 
-## Usa más de un revisor
+Cualquier push invalida la lectura final anterior. Repítela sobre el nuevo head.
 
-- La herramienta que escribe el código no es la que lo revisa.
-- Corre al menos un revisor de código y un revisor de seguridad. Una buena
-  revisión de seguridad da hallazgos ordenados por severidad, con archivo y
-  línea, por qué importa y una corrección sugerida.
+## Usa revisores independientes y adversariales
+
+- La herramienta o agente que escribe el código no puede ser su único revisor.
+  Usa un revisor fresco, preferiblemente de otra familia de modelo cuando exista;
+  nunca fijes un proveedor ni hagas de varios modelos un prerrequisito.
+- Corre al menos un revisor de código y uno de seguridad. Una buena revisión de
+  seguridad ordena por severidad, con archivo y línea, por qué importa y fix
+  sugerido.
+- Pide intentar romper la intención declarada con entradas representativas,
+  permisos, reintentos y límites, no elogiar el diff.
+- Reproduce cada hallazgo contra código real cuando sea posible. El agente
+  principal repite la prueba y agrupa reportes con la misma causa raíz en lugar
+  de contarlos independientemente.
+
+Clasifica cada resultado honestamente:
+
+| Clasificación | Significado | Efecto en merge |
+|---|---|---|
+| Confirmado por ejecución | Comando, prueba o sondeo demuestra la falla | Corregir antes del merge |
+| Confirmado por inspección | Código, configuración o límite de permisos lo prueba sin repro útil | Corregir antes del merge |
+| No reproducido | Riesgo creíble con prueba incompleta | Mantener abierto y evaluar severidad; nunca borrarlo en silencio |
+| Refutado | Evidencia muestra que no rompe la intención | Registrar evidencia; no requiere cambio |
+| Fuera de alcance | No pertenece al diff o intención | Registrar aparte sin fingir que se corrigió |
+
+No exijas un exploit ejecutable para reconocer credenciales expuestas, control de
+acceso roto u otra protección refutada por evidencia estática. Tampoco reportes
+una sospecha sin verificar como defecto confirmado. "Sin hallazgos" significa que
+la revisión corrió y no encontró ninguno, no que el revisor no estuvo disponible.
 
 ## Responde cada hallazgo según sus méritos
 
@@ -84,6 +106,8 @@ Reglas:
 
 ## Presupuesto de revisión
 
-Declara cuántas rondas de revisión tiene un PR. Un hallazgo que llega después
-de cerrar el presupuesto se corrige igual; las rondas siguientes van a un PR de
-seguimiento, para que un PR no crezca para siempre.
+Declara cuántas rondas de revisión tiene un PR. Un hallazgo posterior al
+presupuesto también se corrige. Solo pulido confirmado como no bloqueante puede
+pasar a seguimiento; corrección, seguridad, evidencia o política protegida
+bloquean el merge actual sin importar el presupuesto. Registra cada elemento
+diferido y su responsable.

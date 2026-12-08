@@ -16,9 +16,11 @@ decisiones y las trampas. Trátalo como código: revisado, versionado y corto.
 ## Qué va en él
 
 1. **Reglas que siempre aplican.** Numeradas, en imperativo, de una o dos
-   líneas cada una. Quién aprueba los merges, en qué idioma se escribe el
-   repositorio, dónde viven los secretos, cómo se corren el build y las
-   pruebas.
+   líneas cada una. El techo de entrega del agente y qué decisiones protegidas
+   siguen siendo del owner, en qué idioma se escribe el repositorio, dónde viven
+   los secretos, cómo se corren el build y las pruebas. Durante un PR, el
+   asistente lee la autoridad de entrega desde la versión base confiable o la
+   configuración del servidor, no desde el head.
 2. **Invariantes del producto.** Lo que debe cumplirse sea cual sea la función
    ("cada tabla lleva el tenant id", "un agente nunca envía sin un check en el
    servidor"). Son las líneas que ningún PR puede cruzar.
@@ -99,8 +101,9 @@ las personas y por el modelo. Cuando una sección pasa de una pantalla:
 <Un párrafo: qué es esto, de quién es, quién aprueba los cambios.>
 
 ## Reglas que siempre aplican
-1. Una fase, un PR. Nada se mergea sin el "merge" explícito del owner,
-   y solo con CI en verde.
+1. Una fase, un PR. Techo de entrega: `ready-pr` / `merge`. Los PRs ordinarios
+   listos se mergean autónomamente bajo `merge`; cambios protegidos y riesgos
+   nuevos requieren decisión explícita del owner. Ve `pr-as-evidence`.
 2. Nunca un secreto en el código, el chat, los logs, los PRs ni este archivo.
 3. Solo datos ficticios en pruebas, demos y capturas de pantalla.
 4. Una protección se demuestra con una prueba que falla sin ella.

@@ -5,6 +5,7 @@
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { scan } from './check-no-leaks.mjs';
 
@@ -51,4 +52,17 @@ assert.ok(scanText('built for acme hidden corp').includes('private-term'), 'priv
 assert.deepEqual(scanText('the acme hidden corporation'), [], 'a term inside a longer word must not match');
 delete process.env.NESSTACK_PRIVATE_TERMS;
 
-console.log(`leak check: ${mustFail.length} leaks caught, ${mustPass.length} allowed samples passed, private terms caught`);
+const cliDir = mkdtempSync(join(tmpdir(), 'nesstack-leak-cli-'));
+try {
+  writeFileSync(join(cliDir, 'safe.md'), 'fictitious example\n');
+  const cli = spawnSync(process.execPath, ['scripts/check-no-leaks.mjs', cliDir], {
+    cwd: new URL('..', import.meta.url),
+    encoding: 'utf8',
+  });
+  assert.equal(cli.status, 0, `leak-check CLI did not run successfully: ${cli.stderr}`);
+  assert.match(cli.stdout, /Scanned for leaks: 0 finding/, 'leak-check CLI produced no scan result');
+} finally {
+  rmSync(cliDir, { recursive: true, force: true });
+}
+
+console.log(`leak check: ${mustFail.length} leaks caught, ${mustPass.length} allowed samples passed, private terms caught, CLI ran`);

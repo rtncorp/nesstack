@@ -1,7 +1,7 @@
 {
   "name": "nesstack",
-  "version": "0.1.0",
-  "description": "Twelve skills for coding with an AI assistant the way RTN does.",
+  "version": "0.2.0",
+  "description": "Fourteen skills for automatic, verified and policy-governed software delivery with AI assistants.",
   "author": { "name": "RTN Networks" },
   "license": "MIT",
   "keywords": ["ai-coding", "vibe-coding", "claude-code", "testing", "code-review", "security", "agents"]

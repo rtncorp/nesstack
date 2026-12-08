@@ -14,12 +14,36 @@ again the next time someone, or some model, makes it. The cycle is:
 2. **Find the class.** Grep for every sibling of the bug, not only the line the
    reviewer named. "Correct about the instance and wrong about the class" is
    the most common way a fix fails.
-3. **Write the rule** in the memory file with its reason (see
-   `project-memory`).
-4. **Build the guard**: a test, a lint or a CI step that fails on the old
-   code.
+3. **Prevent it at the highest structural level that works** using the hierarchy
+   below.
+4. **Build the guard** that fails on the old code.
 5. **Prove the guard**: put the bug back and watch it fail (see
    `prove-it-fails`).
+6. **Record only the surviving judgment rule** in the memory file with its reason
+   and enforcement (see `project-memory`). Do not keep prose that merely repeats
+   what working code, types, or a check already guarantee.
+
+## Prevent before documenting
+
+Use the first level that removes the whole class:
+
+1. **Architecture.** Give state one owner and each task one supported path. Hide
+   internals, derive duplicated lists from one source, and delete the old path an
+   agent would copy.
+2. **Types and interfaces.** Make invalid states unrepresentable and wrong
+   integrations fail to compile.
+3. **Lint or CI.** Reject the pattern with an error that names the file, type, or
+   function to use instead. For existing debt, use `legacy-ratchet` so the count
+   can only improve.
+4. **Behavior test.** Assert what a caller observes, not an implementation detail
+   that can change while the bug remains.
+5. **Documentation.** Reserve it for judgment calls that code cannot enforce.
+   Text alone is not a guard.
+
+Keep a **rule → enforcement** table in the project memory or its linked runbook.
+A repeated correction whose rule has no enforcement must move up this hierarchy
+in the same change. Remove a rule when the mistake has become impossible, and
+record why rather than silently dropping it.
 
 ## Choosing the guard
 

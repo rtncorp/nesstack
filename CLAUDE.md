@@ -1,6 +1,6 @@
 # Project memory
 
-nesstack is how RTN builds software with AI assistants: twelve skills that
+nesstack is how RTN builds software with AI assistants: fourteen skills that
 teach a way of working, not a framework. Owner and approver: RTN's CTO. The method lives in the skills; this file holds only what must load
 on every turn when working on this repository.
 
@@ -14,8 +14,11 @@ here. Rename or bridge it to whatever your tool reads — it is one file.
    code, commit messages, PR titles and bodies). The Spanish reading
    versions live in `docs/es/skills/`; a new or renamed skill updates its
    Spanish version in the same PR, and CI fails otherwise.
-2. **One change, one PR, with the reason.** A new rule says which mistake it
-   comes from (that is the `mistake-to-guard` skill applied to this repo).
+2. **One change, one PR, with the reason.** Delivery ceiling: `merge`. An
+   ordinary PR is merged autonomously only after the exact-head gates in
+   `pr-as-evidence` pass; merge authority comes from trusted base/server config,
+   and protected changes or new risks still need the owner's explicit decision.
+   Per-PR approval was a bottleneck (owner, 2026-12-07).
 3. **Fictitious data only**: invented names, and addresses from the
    documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`,
    `203.0.113.0/24`, `00:00:5E:00:53:xx`). `scripts/check-no-leaks.mjs`
@@ -49,14 +52,18 @@ split on 2026-12-05; this repo applies the lesson from day one.)
 
 - **2026-12-05** — this file is created, short by design: rules and
   invariants here, decision stories in `docs/decisions/`.
+- **2026-12-07** — automatic intent routing replaces exact-command examples;
+  ordinary PRs may merge autonomously under an owner-authorized ceiling, while
+  protected changes and new risks remain the owner's decision.
 
 ## Layout
 
-- `plugins/nesstack/skills/<name>/SKILL.md` — the twelve skills; the
-  product.
+- `plugins/nesstack/skills/<name>/SKILL.md` — the fourteen skills; the
+  product. `nesstack-mode/playbooks/` owns the automatic task sequences.
 - `AGENTS.md` — bridge for assistants that read that name; the memory is
   one file.
 - `docs/es/skills/` — the Spanish reading version of each skill.
+- `ATTRIBUTION.md` — source and license for adapted pstack material.
 - `scripts/check-no-leaks.mjs` (with its test) — the leak guard CI runs.
 - `.claude-plugin/marketplace.json` and
   `plugins/nesstack/.claude-plugin/plugin.json` — the manifests.

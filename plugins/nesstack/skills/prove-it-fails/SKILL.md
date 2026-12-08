@@ -37,6 +37,16 @@ A mutation that no longer touches the code path where the rule lives reports
 again and check each one still fails something. A mutation that fails nothing
 is either dead or redundant: say which, do not keep it in the count.
 
+## Test behavior, not implementation
+
+Assert what the code's caller or user can observe: output, state, side effects,
+errors, and permissions. The test must fail when that behavior breaks and keep
+passing when only internals change. A snapshot of private calls or an assertion
+that a helper ran can certify a refactor while missing the user-visible defect.
+
+This does not replace mutation proof. A behavior test that never fails without
+the protection still proves nothing.
+
 ## Test against the real thing
 
 Doubles drift from what they imitate, and a drifted double turns a broken
