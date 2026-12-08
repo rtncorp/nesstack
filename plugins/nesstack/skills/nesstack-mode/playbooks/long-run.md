@@ -3,8 +3,9 @@
 Keep multi-phase or unattended work verifiable and resumable without reading
 private transcripts or widening autonomy.
 
-1. Read the delivery ceiling and write the ordered, independently verifiable
-   phases. Use the matching playbook within each phase.
+1. Read the delivery ceiling from trusted base or server configuration and write
+   the ordered, independently verifiable phases. Use the matching playbook within
+   each phase.
 2. Keep one local append-only decision log with these columns: timestamp, phase,
    decision, reason, evidence pointer, result. Log choices, completed checks,
    pivots, reverts, and blockers, not every tool call.

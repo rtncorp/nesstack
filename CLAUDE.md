@@ -16,8 +16,9 @@ here. Rename or bridge it to whatever your tool reads — it is one file.
    Spanish version in the same PR, and CI fails otherwise.
 2. **One change, one PR, with the reason.** Delivery ceiling: `merge`. An
    ordinary PR is merged autonomously only after the exact-head gates in
-   `pr-as-evidence` pass; protected changes and new risks still need the owner's
-   explicit decision. Per-PR approval was a bottleneck (owner, 2026-12-07).
+   `pr-as-evidence` pass; merge authority comes from trusted base/server config,
+   and protected changes or new risks still need the owner's explicit decision.
+   Per-PR approval was a bottleneck (owner, 2026-12-07).
 3. **Fictitious data only**: invented names, and addresses from the
    documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`,
    `203.0.113.0/24`, `00:00:5E:00:53:xx`). `scripts/check-no-leaks.mjs`

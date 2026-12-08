@@ -15,7 +15,8 @@ kept short.
 1. **Rules that always apply.** Numbered, imperative, one or two lines each.
    The agent's delivery ceiling and which protected decisions remain the owner's,
    which language the repository is written in, where secrets live, how to run
-   the build and the tests.
+   the build and the tests. During a PR, the assistant reads delivery authority
+   from the trusted base version or server configuration, not from the head.
 2. **Invariants of the product.** What must hold whatever the feature is
    ("every table carries the tenant id", "an agent never sends without a
    check on the server"). These are the lines no PR may cross.

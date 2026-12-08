@@ -29,6 +29,7 @@ function fixture() {
     '`ready-pr` `merge`',
     'Protected changes always stop for the owner',
     'exact current head',
+    'trusted base branch or server configuration',
   ].join('\n'));
   write(root, 'docs/es/skills/pr-as-evidence.md', '# Evidencia\n');
   write(root, 'docs/es/skills/nesstack-mode.md',
@@ -63,6 +64,9 @@ const mutations = [
     'Never implement routing as a regular expression or keyword search.', 'Route the request.'), /forbid keyword routing/],
   ['autonomous merge ceiling removed', (root) => replace(root,
     'plugins/nesstack/skills/pr-as-evidence/SKILL.md', '`merge`', '`ready-pr`'), /autonomous merge ceiling missing/],
+  ['trusted merge authority removed', (root) => replace(root,
+    'plugins/nesstack/skills/pr-as-evidence/SKILL.md',
+    'trusted base branch or server configuration', 'the checked-out head'), /trusted merge authority missing/],
   ['Spanish paraphrase family removed', (root) => replace(root,
     'docs/es/skills/nesstack-mode.md', '"investiga" ', ''), /Spanish paraphrase family "investiga" missing/],
 ];

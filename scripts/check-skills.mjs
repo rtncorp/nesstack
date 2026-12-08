@@ -64,6 +64,7 @@ export function checkSkills(root) {
       ['`merge`', 'autonomous merge ceiling'],
       ['Protected changes always stop for the owner', 'protected-change gate'],
       ['exact current head', 'exact-head gate'],
+      ['trusted base branch or server configuration', 'trusted merge authority'],
     ]) {
       if (!delivery.includes(needle)) errors.push(`pr-as-evidence: ${label} missing`);
     }

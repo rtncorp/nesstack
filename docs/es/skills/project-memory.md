@@ -18,7 +18,9 @@ decisiones y las trampas. Trátalo como código: revisado, versionado y corto.
 1. **Reglas que siempre aplican.** Numeradas, en imperativo, de una o dos
    líneas cada una. El techo de entrega del agente y qué decisiones protegidas
    siguen siendo del owner, en qué idioma se escribe el repositorio, dónde viven
-   los secretos, cómo se corren el build y las pruebas.
+   los secretos, cómo se corren el build y las pruebas. Durante un PR, el
+   asistente lee la autoridad de entrega desde la versión base confiable o la
+   configuración del servidor, no desde el head.
 2. **Invariantes del producto.** Lo que debe cumplirse sea cual sea la función
    ("cada tabla lleva el tenant id", "un agente nunca envía sin un check en el
    servidor"). Son las líneas que ningún PR puede cruzar.

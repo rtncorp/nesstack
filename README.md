@@ -66,7 +66,9 @@ still ask for one by name.
 
 Set the project's delivery ceiling in its memory: `ready-pr` is the safe default,
 while `merge` lets the assistant merge ordinary PRs after every exact-head gate
-passes. Protected changes always stop for the owner. See `pr-as-evidence`.
+passes. During a PR, authority comes from trusted base or server configuration,
+never from the head's own instructions. Protected changes always stop for the
+owner. See `pr-as-evidence`.
 
 Without the plugin system, copy any `plugins/nesstack/skills/<name>/` folder
 into your project's `.claude/skills/`.

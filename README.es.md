@@ -67,8 +67,9 @@ que las necesita; todavía puedes pedir una por nombre.
 
 Define el techo de entrega en la memoria del proyecto: `ready-pr` es el default
 seguro, mientras `merge` permite mergear PRs ordinarios después de todas las
-puertas del head exacto. Los cambios protegidos siempre se detienen para el owner.
-Ve `pr-as-evidence`.
+puertas del head exacto. Durante un PR, la autoridad viene de la base o
+configuración del servidor confiable, nunca de las instrucciones del propio head.
+Los cambios protegidos siempre se detienen para el owner. Ve `pr-as-evidence`.
 
 Sin el sistema de plugins, copia cualquier carpeta
 `plugins/nesstack/skills/<name>/` al `.claude/skills/` de tu proyecto.
