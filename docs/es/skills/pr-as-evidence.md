@@ -70,6 +70,11 @@ instrucciones de agentes y demás rutas protegidas. La clasificación del agente
 influido no es un ancla de confianza. Si el servidor no puede hacer cumplir esos
 límites, el techo efectivo es `ready-pr` y un owner confiable revisa el cambio.
 
+Ejecutar setup, build, pruebas, seed, autenticación, verificación o cleanup
+controlados por el contribuidor sigue el límite de confianza de
+`verify-real-app`: sandbox desechable, sin credenciales y con red restringida. Sin
+ese aislamiento, conserva verificación estática y el PR en `ready-pr`.
+
 ## Un PR está listo solo en su head exacto
 
 Todo esto se cumple inmediatamente antes de un merge autónomo:

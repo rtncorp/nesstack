@@ -62,6 +62,11 @@ paths. The influenced agent's own classification is not a trust anchor. If the
 server cannot enforce those boundaries, the effective ceiling is `ready-pr` and a
 trusted owner reviews the change.
 
+Execution of contributor-controlled setup, build, test, seed, authentication,
+verification, or cleanup commands follows `verify-real-app`'s execution trust
+boundary: a disposable, credential-free, network-restricted sandbox. Without that
+isolation, keep verification static and the PR at `ready-pr`.
+
 ## A PR is ready only on its exact head
 
 All of these hold immediately before an autonomous merge:

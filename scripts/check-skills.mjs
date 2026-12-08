@@ -72,6 +72,16 @@ export function checkSkills(root) {
     }
   }
 
+  const verificationPath = join(skillsRoot, 'verify-real-app', 'SKILL.md');
+  if (!existsSync(verificationPath)) {
+    errors.push('verify-real-app: real-app verification skill missing');
+  } else {
+    const verification = readFileSync(verificationPath, 'utf8').replace(/\s+/g, ' ');
+    if (!verification.includes('disposable, credential-free, network-restricted sandbox')) {
+      errors.push('verify-real-app: contributor execution sandbox missing');
+    }
+  }
+
   return { errors, skillNames };
 }
 

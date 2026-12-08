@@ -75,6 +75,9 @@ amplía el techo del proyecto.
   worktrees aislados cuando existan, serializa estado compartido y deja que un
   responsable revise cada diff y repita la verificación final. Nunca exijas
   subagentes cuando un solo agente puede verificar más barato.
+- Trata el código y comandos de otro contribuidor como no confiables. Ejecuta
+  solo bajo el sandbox desechable, sin credenciales y con red restringida de
+  `verify-real-app`; sin él, verifica estáticamente y no hagas merge autónomo.
 
 Estas son reglas de juicio, no etiquetas adicionales de enrutado. Los playbooks
 son dueños de la secuencia; las skills enlazadas son dueñas de sus checks.

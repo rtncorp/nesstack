@@ -31,7 +31,15 @@ function fixture() {
     'exact current head',
     'trusted base branch or server configuration',
   ].join('\n'));
+  write(root, 'plugins/nesstack/skills/verify-real-app/SKILL.md', [
+    '---',
+    'name: verify-real-app',
+    'description: Verify the real application safely.',
+    '---',
+    'disposable, credential-free, network-restricted sandbox',
+  ].join('\n'));
   write(root, 'docs/es/skills/pr-as-evidence.md', '# Evidencia\n');
+  write(root, 'docs/es/skills/verify-real-app.md', '# Verificación\n');
   write(root, 'docs/es/skills/nesstack-mode.md',
     '"investiga" "falla" "agrega" "compara" "revisa" "reanuda"\n');
   return root;
@@ -69,6 +77,11 @@ const mutations = [
     'trusted base branch or server configuration', 'the checked-out head'), /trusted merge authority missing/],
   ['delivery-policy skill deleted', (root) => rmSync(join(root,
     'plugins/nesstack/skills/pr-as-evidence'), { recursive: true, force: true }), /delivery-policy skill missing/],
+  ['real-app verification skill deleted', (root) => rmSync(join(root,
+    'plugins/nesstack/skills/verify-real-app'), { recursive: true, force: true }), /real-app verification skill missing/],
+  ['contributor sandbox removed', (root) => replace(root,
+    'plugins/nesstack/skills/verify-real-app/SKILL.md',
+    'disposable, credential-free, network-restricted sandbox', 'the user workstation'), /contributor execution sandbox missing/],
   ['Spanish paraphrase family removed', (root) => replace(root,
     'docs/es/skills/nesstack-mode.md', '"investiga" ', ''), /Spanish paraphrase family "investiga" missing/],
 ];

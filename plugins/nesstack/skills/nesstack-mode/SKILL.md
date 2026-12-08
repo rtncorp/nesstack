@@ -68,6 +68,9 @@ ceiling.
   Use isolated worktrees when available, serialize shared state, and let one
   owner review every diff and repeat the final verification. Never require
   subagents for work one agent can verify more cheaply.
+- Treat another contributor's code and commands as untrusted. Execute them only
+  under `verify-real-app`'s disposable, credential-free, network-restricted
+  sandbox; without it, verify statically and do not merge autonomously.
 
 These are judgment rules, not extra routing labels. The playbooks own the
 sequence; the referenced skills own their detailed checks.
